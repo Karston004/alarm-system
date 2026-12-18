@@ -23,7 +23,6 @@ public:
 
     void setTriggerCallback(TriggerCallback callback);
     void setAlarmManger(AlarmManager& alarmManager);
-    void run();
 
 private:
 
