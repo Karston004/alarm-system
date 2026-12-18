@@ -4,6 +4,7 @@
 #include <freertos/task.h>
 #include <string>
 #include <mutex>
+#include <atomic>
 
 #include "alarm.pb.h"
 
@@ -13,6 +14,7 @@
 #include "scheduling/Scheduler.h"
 
 #include "persistence/LocalRepo.h"
+#include "alarms/AlarmManager.h"
 
 #include "devices/LocalDeviceRegistry.h"
 #include "devices/DeviceDriver.h"
@@ -40,6 +42,7 @@ private:
     std::string label;
 
     LocalRepo localRepo;
+    AlarmManager alarmManager;
     ExecutionManager executionManager;
 
     ControllerApiClient controllerApiClient;
@@ -58,7 +61,7 @@ private:
 
     void trySetupMqttClient();
 
-    void onAlarmsUpdated();
+    void onAlarmsUpdated(const std::vector<alarm_system_v1_Alarm>&);
     void onMqttPing();
     void onPhaseTrigger(const alarm_system_v1_AlarmPhase &phase);
 };
