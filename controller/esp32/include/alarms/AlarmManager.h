@@ -25,12 +25,13 @@ class AlarmManager {
     )>;
     
     void setSetAlarmsCallback(AlarmsUpdatedCallback callback);
-    
+    void ensureInitialised();
 
     private:
     std::vector<alarm_system_v1_Alarm> alarms;
     std::shared_mutex alarmsMutex;
     LocalRepo* localRepo = nullptr;
-    AlarmsUpdatedCallback callback;
+    AlarmsUpdatedCallback callback = nullptr;
+    bool initialised = false;
 
 };

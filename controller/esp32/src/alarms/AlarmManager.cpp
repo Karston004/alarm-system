@@ -26,6 +26,20 @@
         }
     }
 
+    void AlarmManager::ensureInitialised()
+    {
+        std::unique_lock lock(alarmsMutex);
+
+        if (!initialised){
+
+            alarms = localRepo->getAlarms();
+
+            initialised = true;
+
+            if (callback != nullptr) callback(alarms);
+        }
+    }
+
     void AlarmManager::setSetAlarmsCallback(
     AlarmsUpdatedCallback newCallback)
     {
